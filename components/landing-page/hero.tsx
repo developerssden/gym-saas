@@ -1,7 +1,6 @@
 import Link from "next/link"
 import { ArrowRight, Check, MapPin } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { FadeIn } from "@/components/landing-page/fade-in"
 import { WhatsAppIcon } from "@/components/landing-page/whatsapp-icon"
 import { WHATSAPP_URL } from "@/constants/landing"
 
@@ -32,24 +31,25 @@ export function Hero() {
     return (
         <section id="top" className="dark overflow-hidden bg-background text-foreground">
             <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-6 px-6 pt-16 text-center md:pt-20">
-                <FadeIn>
+                <div className="landing-rise">
                     <span className="inline-flex items-center gap-2 rounded-full border border-accent bg-secondary px-3.5 py-1.5 text-sm font-semibold text-secondary-foreground">
                         <MapPin className="size-3.5 text-primary" aria-hidden="true" />
                         Made for gyms in Pakistan
                     </span>
-                </FadeIn>
-                <FadeIn delay={0.1}>
+                </div>
+                {/* Slide only, no fade: this heading is the LCP element, so it must paint immediately. */}
+                <div className="landing-rise-no-fade" style={{ animationDelay: "0.1s" }}>
                     <h1 className="max-w-[900px] font-heading text-[clamp(40px,6vw,80px)] font-black leading-none tracking-[-0.04em]">
                         Run your gym from your phone. <span className="text-primary">Not a register.</span>
                     </h1>
-                </FadeIn>
-                <FadeIn delay={0.2}>
+                </div>
+                <div className="landing-rise" style={{ animationDelay: "0.2s" }}>
                     <p className="max-w-[620px] text-[clamp(17px,1.6vw,20px)] text-muted-foreground">
                         Members, fees, reminders and receipts in one place. Kettlio tells you who&apos;s due,
                         who&apos;s expired and who still owes you — in rupees.
                     </p>
-                </FadeIn>
-                <FadeIn delay={0.3} className="flex flex-wrap justify-center gap-3">
+                </div>
+                <div className="landing-rise flex flex-wrap justify-center gap-3" style={{ animationDelay: "0.3s" }}>
                     <Button asChild className="h-14 px-6 text-[17px] font-bold">
                         <Link href="#register">
                             Register your gym <ArrowRight className="size-[18px]" aria-hidden="true" />
@@ -60,8 +60,8 @@ export function Hero() {
                             <WhatsAppIcon /> Chat on WhatsApp
                         </a>
                     </Button>
-                </FadeIn>
-                <FadeIn delay={0.35}>
+                </div>
+                <div className="landing-rise" style={{ animationDelay: "0.35s" }}>
                     <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
                         {reassurance.map((item) => (
                             <li key={item} className="flex items-center gap-1.5">
@@ -70,10 +70,10 @@ export function Hero() {
                             </li>
                         ))}
                     </ul>
-                </FadeIn>
+                </div>
 
                 {/* Product preview (static illustration of the dashboard) */}
-                <FadeIn delay={0.45} className="mt-10 w-full max-w-[1080px]">
+                <div className="landing-rise mt-10 w-full max-w-[1080px]" style={{ animationDelay: "0.45s" }}>
                     <div
                         aria-hidden="true"
                         className="overflow-hidden rounded-t-xl border border-b-0 border-border bg-card text-left shadow-2xl"
@@ -143,7 +143,7 @@ export function Hero() {
                             </div>
                         </div>
                     </div>
-                </FadeIn>
+                </div>
             </div>
         </section>
     )

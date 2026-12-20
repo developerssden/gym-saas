@@ -1,7 +1,7 @@
 "use client"
 
-import { motion, useInView } from "framer-motion"
-import { useRef } from "react"
+import { useEffect, useRef, useState } from "react"
+import { cn } from "@/lib/utils"
 
 interface FadeInProps {
     children: React.ReactNode
@@ -10,49 +10,55 @@ interface FadeInProps {
     direction?: "up" | "down" | "left" | "right"
 }
 
-export function FadeIn({
-    children,
-    className,
-    delay = 0,
-    direction = "up",
-}: FadeInProps) {
-    const ref = useRef(null)
-    const isInView = useInView(ref, { once: true, margin: "-50px" })
+const directionOffset = {
+    up: { x: "0px", y: "40px" },
+    down: { x: "0px", y: "-40px" },
+    left: { x: "40px", y: "0px" },
+    right: { x: "-40px", y: "0px" },
+}
 
-    const directionOffset = {
-        up: { y: 40, x: 0 },
-        down: { y: -40, x: 0 },
-        left: { x: 40, y: 0 },
-        right: { x: -40, y: 0 },
-    }
+/**
+ * Fades its children in when they scroll into view. Uses a CSS transition and
+ * an IntersectionObserver instead of an animation library, so the landing page
+ * ships less JavaScript. Only for content below the fold: above-the-fold
+ * content should use the `landing-rise` CSS class, which needs no JS.
+ */
+export function FadeIn({ children, className, delay = 0, direction = "up" }: FadeInProps) {
+    const ref = useRef<HTMLDivElement>(null)
+    const [visible, setVisible] = useState(false)
+
+    useEffect(() => {
+        const node = ref.current
+        if (!node) return
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setVisible(true)
+                    observer.disconnect()
+                }
+            },
+            { rootMargin: "0px 0px -50px 0px" },
+        )
+        observer.observe(node)
+        return () => observer.disconnect()
+    }, [])
+
+    const offset = directionOffset[direction]
 
     return (
-        <motion.div
+        <div
             ref={ref}
-            initial={{
-                opacity: 0,
-                ...directionOffset[direction],
-            }}
-            animate={
-                isInView
-                    ? {
-                        opacity: 1,
-                        y: 0,
-                        x: 0,
-                    }
-                    : {
-                        opacity: 0,
-                        ...directionOffset[direction],
-                    }
+            data-visible={visible}
+            className={cn("landing-reveal", className)}
+            style={
+                {
+                    "--reveal-x": offset.x,
+                    "--reveal-y": offset.y,
+                    transitionDelay: `${delay}s`,
+                } as React.CSSProperties
             }
-            transition={{
-                duration: 0.7,
-                delay: delay,
-                ease: [0.21, 0.47, 0.32, 0.98],
-            }}
-            className={className}
         >
             {children}
-        </motion.div>
+        </div>
     )
 }
