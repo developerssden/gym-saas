@@ -415,3 +415,50 @@
 .muted {
   @apply text-muted-foreground text-sm;
 }
+
+/* Landing page entrance animations. Plain CSS so the hero paints with the
+   server HTML instead of waiting for JS to hydrate (that wait was the mobile
+   LCP delay). */
+@keyframes landing-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+/* Transform only: the hero <h1> is the LCP element and must never be at opacity 0. */
+@keyframes landing-rise-no-fade {
+  from {
+    transform: translateY(24px);
+  }
+}
+.landing-rise {
+  animation: landing-rise 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
+}
+.landing-rise-no-fade {
+  animation: landing-rise-no-fade 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
+}
+
+/* Scroll reveal for below-the-fold sections (see components/landing-page/fade-in.tsx). */
+.landing-reveal {
+  opacity: 0;
+  transform: translate(var(--reveal-x, 0), var(--reveal-y, 0));
+  transition:
+    opacity 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98),
+    transform 0.7s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+}
+.landing-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-rise,
+  .landing-rise-no-fade {
+    animation: none;
+  }
+  .landing-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

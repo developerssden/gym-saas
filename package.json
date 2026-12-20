@@ -66,7 +66,6 @@
     "embla-carousel-react": "^8.6.0",
     "formidable": "^3.5.4",
     "formik": "^2.4.9",
-    "framer-motion": "^12.23.24",
     "idb-keyval": "^6.3.0",
     "input-otp": "^1.4.2",
     "lucide-angular": "^0.555.0",
