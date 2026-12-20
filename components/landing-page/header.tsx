@@ -12,7 +12,7 @@ export function LandingHeader() {
     const [isOpen, setIsOpen] = React.useState(false)
 
     return (
-        <header className="dark sticky top-0 z-50 w-full border-b border-border bg-background/90 text-foreground backdrop-blur supports-backdrop-filter:bg-background/75">
+        <header className="dark sticky top-0 z-50 w-full border-b border-border bg-background text-foreground">
             <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
                 <Link href="/" aria-label="Kettlio home">
                     <KettlioLogo />
